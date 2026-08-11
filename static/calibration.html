@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>キャリブレーション - BLE RSSI距離推定システム</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>キャリブレーション</h1>
+    </header>
+
+    <main>
+        <section class="control-panel">
+            <div class="device-select">
+                <label for="device-select">対象デバイス:</label>
+                <select id="device-select">
+                    <option value="">-- デバイスを選択 --</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="calibration-panel">
+            <h2>測定</h2>
+            <div class="measurement-row">
+                <span class="measurement-label">1m地点:</span>
+                <button id="btn-measure-1m" class="btn btn-primary">測定開始</button>
+                <span>測定結果: <span id="result-1m">--</span> dBm</span>
+            </div>
+            <div class="measurement-row">
+                <span class="measurement-label">5m地点:</span>
+                <button id="btn-measure-5m" class="btn btn-primary">測定開始</button>
+                <span>測定結果: <span id="result-5m">--</span> dBm</span>
+            </div>
+            <div class="measurement-row">
+                <span class="measurement-label">10m地点:</span>
+                <button id="btn-measure-10m" class="btn btn-primary">測定開始</button>
+                <span>測定結果: <span id="result-10m">--</span> dBm</span>
+            </div>
+        </section>
+
+        <section class="calibration-panel">
+            <button id="btn-calculate" class="btn btn-primary" disabled>キャリブレーション実行</button>
+        </section>
+
+        <section class="calibration-result" id="calibration-result" style="display: none;">
+            <h2>結果</h2>
+            <div>Measured Power (P₀): <span id="result-p0">--</span> dBm</div>
+            <div>環境減衰指数 (n): <span id="result-n">--</span></div>
+        </section>
+
+        <section class="nav-panel">
+            <a href="/" class="btn btn-link">メイン画面へ戻る</a>
+        </section>
+    </main>
+
+    <script src="/js/calibration.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLE RSSI距離推定システム</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>BLE RSSI距離推定システム</h1>
+    </header>
+
+    <main>
+        <section class="control-panel">
+            <button id="btn-start" class="btn btn-primary">スキャン開始</button>
+            <button id="btn-stop" class="btn btn-secondary" disabled>スキャン停止</button>
+            <div class="device-select">
+                <label for="device-select">対象デバイス:</label>
+                <select id="device-select">
+                    <option value="">-- デバイスを選択 --</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="distance-display">
+            <div class="distance-value" id="distance-value">--</div>
+            <div class="distance-unit">m</div>
+            <div class="distance-info">
+                <div>RSSI値: <span id="rssi-value">--</span> dBm</div>
+                <div>更新時刻: <span id="update-time">--</span></div>
+            </div>
+        </section>
+
+        <section class="nav-panel">
+            <a href="/calibration.html" class="btn btn-link">キャリブレーション</a>
+            <a href="/settings.html" class="btn btn-link">設定</a>
+        </section>
+    </main>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

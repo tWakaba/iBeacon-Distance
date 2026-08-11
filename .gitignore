@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+
+# Virtual Environment
+venv/
+.venv/
+
+# Test / Cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# 実行時生成ファイル
+config/
+server_log.txt
+server_err.txt
+
+# IDE
+.vscode/
+.idea/
