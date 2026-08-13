@@ -20,8 +20,6 @@ DEFAULT_SETTINGS: Dict[str, Any] = {
     "measured_power": -59.0,
     "path_loss_exponent": 2.5,
     "alpha": 0.3,
-    "scan_duration_sec": 3,
-    "scan_interval_sec": 1,
 }
 
 
@@ -104,8 +102,6 @@ class DataStore:
             "measured_power",
             "path_loss_exponent",
             "alpha",
-            "scan_duration_sec",
-            "scan_interval_sec",
         ]
         for key in required_keys:
             if key not in settings:
@@ -114,8 +110,6 @@ class DataStore:
         self._validate_range("measured_power", settings["measured_power"], -100.0, 0.0)
         self._validate_range("path_loss_exponent", settings["path_loss_exponent"], 1.0, 5.0)
         self._validate_range("alpha", settings["alpha"], 0.0, 1.0)
-        self._validate_int_range("scan_duration_sec", settings["scan_duration_sec"], 1, 60)
-        self._validate_int_range("scan_interval_sec", settings["scan_interval_sec"], 0, 60)
 
     # =========================================================
     # calibration.json の読み込み・保存

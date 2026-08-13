@@ -4,8 +4,6 @@
 const inputP0 = document.getElementById('input-p0');
 const inputN = document.getElementById('input-n');
 const inputAlpha = document.getElementById('input-alpha');
-const inputScanDuration = document.getElementById('input-scan-duration');
-const inputScanInterval = document.getElementById('input-scan-interval');
 const btnSave = document.getElementById('btn-save');
 const btnCancel = document.getElementById('btn-cancel');
 const messageDiv = document.getElementById('message');
@@ -24,8 +22,6 @@ async function loadSettings() {
         inputP0.value = settings.measured_power;
         inputN.value = settings.path_loss_exponent;
         inputAlpha.value = settings.alpha;
-        inputScanDuration.value = settings.scan_duration_sec;
-        inputScanInterval.value = settings.scan_interval_sec;
     } catch (error) {
         console.error('設定の読み込みに失敗しました:', error);
         showMessage('設定の読み込みに失敗しました', true);
@@ -43,8 +39,6 @@ async function saveSettings() {
         measured_power: parseFloat(inputP0.value),
         path_loss_exponent: parseFloat(inputN.value),
         alpha: parseFloat(inputAlpha.value),
-        scan_duration_sec: parseInt(inputScanDuration.value),
-        scan_interval_sec: parseInt(inputScanInterval.value),
     };
 
     try {
@@ -86,18 +80,6 @@ function validateSettings() {
     const alpha = parseFloat(inputAlpha.value);
     if (isNaN(alpha) || alpha < 0.0 || alpha > 1.0) {
         showMessage('αフィルタ係数 (α) は 0.0〜1.0 の範囲で入力してください', true);
-        return false;
-    }
-
-    const scanDuration = parseInt(inputScanDuration.value);
-    if (isNaN(scanDuration) || scanDuration < 1 || scanDuration > 60) {
-        showMessage('スキャン実行時間は 1〜60 の整数で入力してください', true);
-        return false;
-    }
-
-    const scanInterval = parseInt(inputScanInterval.value);
-    if (isNaN(scanInterval) || scanInterval < 0 || scanInterval > 60) {
-        showMessage('スキャン待機時間は 0〜60 の整数で入力してください', true);
         return false;
     }
 

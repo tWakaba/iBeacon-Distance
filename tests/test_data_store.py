@@ -38,8 +38,6 @@ class TestDataStore:
             "measured_power": -60.0,
             "path_loss_exponent": 3.0,
             "alpha": 0.5,
-            "scan_duration_sec": 5,
-            "scan_interval_sec": 2,
         }
         data_store.save_settings(settings)
         loaded = data_store.load_settings()
@@ -50,8 +48,6 @@ class TestDataStore:
         settings = {
             "measured_power": -59.0,
             "path_loss_exponent": 2.5,
-            "alpha": 0.3,
-            "scan_duration_sec": 3,
         }
         with pytest.raises(DataStoreError):
             data_store.save_settings(settings)
@@ -62,8 +58,6 @@ class TestDataStore:
             "measured_power": 10.0,  # 範囲外
             "path_loss_exponent": 2.5,
             "alpha": 0.3,
-            "scan_duration_sec": 3,
-            "scan_interval_sec": 1,
         }
         with pytest.raises(DataStoreError):
             data_store.save_settings(settings)
@@ -74,8 +68,6 @@ class TestDataStore:
             "measured_power": -59.0,
             "path_loss_exponent": 2.5,
             "alpha": "0.3",  # 文字列
-            "scan_duration_sec": 3,
-            "scan_interval_sec": 1,
         }
         with pytest.raises(DataStoreError):
             data_store.save_settings(settings)

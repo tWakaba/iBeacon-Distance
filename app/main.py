@@ -32,10 +32,7 @@ def main() -> None:
     settings = data_store.load_settings()
 
     # 各モジュールの初期化
-    ble_scanner = BLEScanner(
-        scan_duration=settings["scan_duration_sec"],
-        scan_interval=settings["scan_interval_sec"],
-    )
+    ble_scanner = BLEScanner()
     filter_pipeline = FilterPipeline(alpha=settings["alpha"])
     distance_estimator = DistanceEstimator(
         measured_power=settings["measured_power"],

@@ -70,8 +70,6 @@ class TestAPIRoutes:
             "alpha": 0.5,
             "measured_power": -60.0,
             "path_loss_exponent": 2.0,
-            "scan_duration_sec": 3,
-            "scan_interval_sec": 1,
         }
         resp = self.client.put("/api/settings", json=settings)
         assert resp.status_code == 200
@@ -87,6 +85,14 @@ class TestAPIRoutes:
         assert "result" in data
         assert "measured_power" in data["result"]
         assert "path_loss_exponent" in data["result"]
+
+    def test_scan_status(self):
+        """スキャン状態APIが動作することを確認する。"""
+        resp = self.client.get("/api/scan/status")
+        assert resp.status_code == 200
+        data = resp.get_json()
+        assert "is_scanning" in data
+        assert data["is_scanning"] is False
 
     def test_devices(self):
         """デバイス一覧APIが動作することを確認する。"""

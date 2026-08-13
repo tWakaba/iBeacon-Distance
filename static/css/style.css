@@ -102,6 +102,12 @@ main {
     border-radius: 4px;
 }
 
+.scan-status {
+    font-size: 1rem;
+    color: #666;
+    font-weight: bold;
+}
+
 /* 距離表示 */
 .distance-display {
     background-color: #fff;

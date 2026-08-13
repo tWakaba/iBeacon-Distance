@@ -3,6 +3,8 @@
 // DOM要素の取得
 const btnStart = document.getElementById('btn-start');
 const btnStop = document.getElementById('btn-stop');
+const navCalibration = document.getElementById('nav-calibration');
+const navSettings = document.getElementById('nav-settings');
 const deviceSelect = document.getElementById('device-select');
 const distanceValue = document.getElementById('distance-value');
 const rssiValue = document.getElementById('rssi-value');
@@ -24,7 +26,11 @@ async function loadDevices() {
         devices.forEach(device => {
             const option = document.createElement('option');
             option.value = device.address;
-            option.textContent = device.name;
+            // デバイス名とUUIDを表示
+            const displayText = device.uuid 
+                ? `${device.name} (${device.uuid})` 
+                : device.name;
+            option.textContent = displayText;
             deviceSelect.appendChild(option);
         });
 
@@ -50,6 +56,17 @@ async function pollDistance() {
 
         const device = devices.find(d => d.address === address);
         if (device && typeof device.rssi === 'number') {
+            // タイムスタンプを確認（60秒以上古いデータは使用しない）
+            // イベントドリブン方式ではビーコン検出間隔が距離により変動するため、
+            // ビーコンの検出間隔が長い場合でも表示が途切れないよう60秒に設定
+            const timestamp = device.timestamp;
+            const age = timestamp ? (Date.now() / 1000 - timestamp) : null;
+            
+            if (age !== null && age > 60) {
+                console.warn(`[ホーム画面] データが古すぎます: ${age.toFixed(1)}秒`);
+                return;
+            }
+            
             rssiValue.textContent = device.rssi.toFixed(1);
             // 距離推定はサーバー側で実施するため、ここではRSSI表示のみ
             // 実際の距離推定はWebSocketで受け取る設計だが、簡易的にサーバーから取得する
@@ -115,9 +132,27 @@ async function stopScan() {
     }
 }
 
+// 画面遷移前にスキャンを停止する
+async function stopScanBeforeLeave(event, href) {
+    if (isScanning) {
+        event.preventDefault();
+        await stopScan();
+        window.location.href = href;
+    }
+}
+
 // イベントリスナーの登録
 btnStart.addEventListener('click', startScan);
 btnStop.addEventListener('click', stopScan);
+navCalibration.addEventListener('click', (e) => stopScanBeforeLeave(e, '/calibration.html'));
+navSettings.addEventListener('click', (e) => stopScanBeforeLeave(e, '/settings.html'));
+
+// ページ離脱時にもスキャンを停止する
+window.addEventListener('beforeunload', () => {
+    if (isScanning) {
+        stopScan();
+    }
+});
 
 // 初期表示
 loadDevices();

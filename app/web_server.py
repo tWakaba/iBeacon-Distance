@@ -68,6 +68,7 @@ class WebServer:
         # API
         self.app.add_url_rule("/api/scan/start", "scan_start", self._api_scan_start, methods=["POST"])
         self.app.add_url_rule("/api/scan/stop", "scan_stop", self._api_scan_stop, methods=["POST"])
+        self.app.add_url_rule("/api/scan/status", "scan_status", self._api_scan_status, methods=["GET"])
         self.app.add_url_rule("/api/devices", "devices", self._api_devices, methods=["GET"])
         self.app.add_url_rule("/api/distance", "distance", self._api_distance, methods=["GET"])
         self.app.add_url_rule("/api/calibration", "calibration_api", self._api_calibration, methods=["POST"])
@@ -109,12 +110,26 @@ class WebServer:
         if self._scan_task and not self._scan_task.done():
             self._scan_task.cancel()
             if self._loop:
+                # スキャナーも確実に停止する
+                asyncio.run_coroutine_threadsafe(self.ble_scanner.stop(), self._loop)
                 self._loop.call_soon_threadsafe(self._loop.stop)
+        # タスクをリセット
+        self._scan_task = None
+        self._loop = None
         return jsonify({"status": "stopped"})
+
+    def _api_scan_status(self):
+        """現在のスキャン状態を返す。"""
+        is_scanning = bool(self._scan_task and not self._scan_task.done())
+        return jsonify({"is_scanning": is_scanning})
 
     async def _run_scan(self) -> None:
         """スキャンを実行し、距離推定を行う。"""
-        await self.ble_scanner.start()
+        try:
+            await self.ble_scanner.start()
+        finally:
+            # キャンセル時・エラー時も確実にスキャナーを停止する
+            await self.ble_scanner.stop()
 
     # =========================================================
     # API: デバイス一覧
@@ -122,7 +137,9 @@ class WebServer:
 
     def _api_devices(self):
         """検出したデバイス一覧を返す。"""
-        return jsonify(self.ble_scanner.get_devices())
+        devices = self.ble_scanner.get_devices()
+        # iBeaconデータ（uuid, major, minor）を含めて返す
+        return jsonify(devices)
 
     # =========================================================
     # API: 距離推定

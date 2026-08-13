@@ -13,6 +13,9 @@
 
     <main>
         <section class="control-panel">
+            <button id="btn-start" class="btn btn-primary">スキャン開始</button>
+            <button id="btn-stop" class="btn btn-secondary" disabled>スキャン停止</button>
+            <span id="scan-status" class="scan-status">スキャン状態: 停止中</span>
             <div class="device-select">
                 <label for="device-select">対象デバイス:</label>
                 <select id="device-select">
@@ -51,7 +54,7 @@
         </section>
 
         <section class="nav-panel">
-            <a href="/" class="btn btn-link">メイン画面へ戻る</a>
+            <a href="/" id="nav-home" class="btn btn-link">メイン画面へ戻る</a>
         </section>
     </main>
 

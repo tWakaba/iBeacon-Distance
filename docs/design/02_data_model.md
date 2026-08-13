@@ -43,21 +43,17 @@ config/
 {
   "measured_power": -59.0,
   "path_loss_exponent": 2.5,
-  "alpha": 0.3,
-  "scan_duration_sec": 3,
-  "scan_interval_sec": 1
+  "alpha": 0.3
 }
 ```
 
 ### 3.2 フィールド定義
 
-| フィールド名         | 型      | 必須 | デフォルト値 | 説明                        | 対応要件 |
-| -------------------- | ------- | ---- | ------------ | --------------------------- | -------- |
-| `measured_power`     | float   | 必須 | -59.0        | 1m地点での基準RSSI値（P₀）  | FR-304   |
-| `path_loss_exponent` | float   | 必須 | 2.5          | 環境減衰指数（n）           | FR-304   |
-| `alpha`              | float   | 必須 | 0.3          | αフィルタの重み係数（0〜1） | FR-204   |
-| `scan_duration_sec`  | integer | 必須 | 3            | スキャン実行時間（秒）      | FR-102   |
-| `scan_interval_sec`  | integer | 必須 | 1            | スキャン待機時間（秒）      | FR-102   |
+| フィールド名         | 型    | 必須 | デフォルト値 | 説明                        | 対応要件 |
+| -------------------- | ----- | ---- | ------------ | --------------------------- | -------- |
+| `measured_power`     | float | 必須 | -59.0        | 1m地点での基準RSSI値（P₀）  | FR-304   |
+| `path_loss_exponent` | float | 必須 | 2.5          | 環境減衰指数（n）           | FR-304   |
+| `alpha`              | float | 必須 | 0.3          | αフィルタの重み係数（0〜1） | FR-204   |
 
 ### 3.3 バリデーションルール
 
@@ -66,8 +62,6 @@ config/
 | `measured_power`     | 数値であること（-100.0 〜 0.0 の範囲） |
 | `path_loss_exponent` | 数値であること（1.0 〜 5.0 の範囲）    |
 | `alpha`              | 数値であること（0.0 〜 1.0 の範囲）    |
-| `scan_duration_sec`  | 正の整数であること（1 〜 60 の範囲）   |
-| `scan_interval_sec`  | 非負の整数であること（0 〜 60 の範囲） |
 
 ## 4. キャリブレーションデータ（calibration.json）
 
